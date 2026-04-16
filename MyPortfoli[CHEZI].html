@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Chezi Mlunghisi | Aspiring Software Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fafcff;
+      color: #1a2c3e;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(2px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.03);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #e9edf2;
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 18px 0;
+    }
+
+    .logo a {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      background: linear-gradient(135deg, #1F2B6C, #2563eb);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #2c3e50;
+      transition: color 0.2s ease;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover {
+      color: #2563eb;
+    }
+
+    section {
+      padding: 80px 0 60px;
+      scroll-margin-top: 85px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+      letter-spacing: -0.3px;
+      background: linear-gradient(120deg, #1e2a5e, #2d4a9e);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60%;
+      height: 3px;
+      background: #2563eb;
+      border-radius: 4px;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.5rem;
+    }
+    .hero-content {
+      flex: 1.2;
+    }
+    .hero-badge {
+      background: #eef2ff;
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #2563eb;
+      margin-bottom: 1.2rem;
+    }
+    .hero-content h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      letter-spacing: -1px;
+      color: #0f172a;
+    }
+    .highlight {
+      background: linear-gradient(120deg, #2563eb, #38bdf8);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .tagline {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: #2c3e66;
+      margin-bottom: 1rem;
+      border-left: 4px solid #2563eb;
+      padding-left: 1rem;
+    }
+    .short-bio {
+      color: #334155;
+      margin: 1.2rem 0 1.8rem;
+      font-size: 1rem;
+      max-width: 90%;
+    }
+    .hero-photo {
+      flex: 0.8;
+      display: flex;
+      justify-content: center;
+    }
+    .profile-img {
+      width: 220px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 50%;
+      box-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.15);
+      border: 4px solid white;
+      background: #fff;
+      transition: transform 0.25s ease;
+    }
+    .profile-img:hover {
+      transform: scale(1.02);
+    }
+
+    .about-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .about-card {
+      flex: 1;
+      background: white;
+      padding: 1.8rem;
+      border-radius: 28px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(0, 0, 0, 0.05);
+      transition: all 0.2s;
+      border: 1px solid #eef2f8;
+    }
+    .about-card h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      color: #1f2b6c;
+    }
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 1.2rem 0;
+    }
+    .skill-tag {
+      background: #eef2ff;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #1e40af;
+    }
+    .goal-text {
+      margin-top: 1rem;
+      font-style: normal;
+      line-height: 1.5;
+      color: #2c3e50;
+    }
+
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+      background: white;
+      border-radius: 2rem;
+      padding: 2rem 2rem;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02);
+      border: 1px solid #eef2f8;
+    }
+    .contact-info {
+      flex: 1;
+    }
+    .contact-info p {
+      margin: 0.9rem 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1rem;
+    }
+    .contact-info i {
+      width: 32px;
+      font-size: 1.3rem;
+      color: #2563eb;
+    }
+    .contact-links {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      background: #f8fafc;
+      padding: 12px 20px;
+      border-radius: 60px;
+      color: #1f2b6c;
+      font-weight: 500;
+      transition: all 0.2s;
+      border: 1px solid #e2e8f0;
+    }
+    .social-link i {
+      font-size: 1.4rem;
+      width: 28px;
+    }
+    .social-link:hover {
+      background: #2563eb;
+      color: white;
+      border-color: #2563eb;
+      transform: translateX(6px);
+    }
+    .email-copy {
+      word-break: break-all;
+    }
+
+    hr {
+      margin: 0.5rem 0;
+      border: 0;
+      height: 1px;
+      background: #e2edf7;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 20px;
+      }
+      .nav-bar {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .nav-links {
+        gap: 1.5rem;
+        justify-content: center;
+      }
+      .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+      .hero-content h1 {
+        font-size: 2.3rem;
+      }
+      .tagline {
+        font-size: 1.1rem;
+        text-align: center;
+        border-left: none;
+        padding-left: 0;
+      }
+      .short-bio {
+        max-width: 100%;
+      }
+      .hero-content {
+        text-align: center;
+      }
+      .section-title:after {
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+      }
+      .section-title {
+        display: block;
+        text-align: center;
+      }
+      .about-grid {
+        flex-direction: column;
+      }
+      .contact-flex {
+        flex-direction: column;
+      }
+      .profile-img {
+        width: 170px;
+        height: 170px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="nav-bar">
+      <div class="logo"><a href="#">ntlakuso.dev</a></div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="home">
+    <div class="container">
+      <div class="hero">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <i class="fas fa-code"></i>  portfolio 2026
+          </div>
+          <h1>Hi, I'm <span class="highlight">Chezi Ntlakuso</span></h1>
+          <div class="tagline">
+            <i class="fas fa-rocket" style="font-size: 1.2rem; margin-right: 8px;"></i> Aspiring to be the best software engineer
+          </div>
+          <div class="short-bio">
+            I'm a passionate computer science student who transforms ideas into real living phenomenas, user friendly code. 
+            I believe in digital experiences that merge function and beauty — with a restless 
+            drive to master full-stack development and system design.
+          </div>
+        </div>
+        <div class="hero-photo">
+          
+          <img class="profile-img" src="MyPic.jpg" >
+               Chezi Mlunghisi - software engineer aspirant
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Me & Projects</h2>
+      <div class="about-grid">
+        <div class="about-card">
+          <h3><i class="fas fa-graduation-cap" style="color:#2563eb"></i> Academic Background</h3>
+          <p><strong>BSc in Computer Science & Mathematics</strong><br>
+          University of Venda | 2025 – 2027 (Expected)<br>
+          <em>Relevant coursework:</em> Java Programmer, Web Development, HCI, Algorithms, Database Design, Software Engineering.</p>
+
+        </div>
+        <div class="about-card">
+          <h3><i class="fas fa-cogs"></i> Skills & Tools</h3>
+          <div class="skills-list">
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">C++</span>
+            <span class="skill-tag">HTML</span>
+            <span class="skill-tag">CSS</span>
+          </div>
+          <p><strong>Tools:</strong> VS Code, Git, , MySQL.</p>
+        </div>
+        <div class="about-card">
+          <h3><i class="fas fa-bullseye"></i> Career Goals</h3>
+          <div class="goal-text">
+            🚀 <strong>Short-term:</strong> Secure a software engineering internship to build real-world impact while collaborating with experienced engineers.<br><br>
+            🌍 <strong>Long-term:</strong> Become a software architect & tech lead, designing systems that solve real-world challenges.
+          </div>
+        </div>
+
+        <div class="about-card">
+          <h3><i class="fas fa-bullseye"></i> Projects</h3>
+          <div class="goal-text">
+            <b>1.</b> <strong>Zula-zula:</strong> I was part of a strong team whereby we built an application that allows local business to have online appearance.<br><br>
+            <b>2.</b> <strong>Keystone App:</strong> I built an application that assist high school learners to apply to universitities, check which courses they qualify and where they are likely to be admitted.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Let's Connect</h2>
+      <div class="contact-flex">
+        <div class="contact-info">
+          <p><i class="fas fa-envelope"></i> <strong class="email-copy">24069495@mvula.univen.ac.za</strong></p>
+          <p><i class="fas fa-map-marker-alt"></i> Tzaneen, South Africa (remote / open)</p>
+          <p><i class="fas fa-clock"></i> Available for projects & collaborations</p>
+          <hr>
+        </div>
+        <div class="contact-links">
+          <a href="https://github.com/chezimlunghisi" target="_blank" rel="noopener noreferrer" class="social-link">
+            <i class="fab fa-github"></i> github.com/NtlakusoChezi
+          </a>
+          <a href="https://www.linkedin.com/in/mlunghisi-chezi" target="_blank" rel="noopener noreferrer" class="social-link">
+            <i class="fab fa-linkedin"></i> linkedin.com/in/mlunghisi-chezi
+          </a>
+          <a href="https://instagram.com/ntlakusochezi" target = "_blank" rel="noopener noreferrer" class="social-link" >
+            <i class="fab fa-instagram"></i> ntlakusochezi
+          </a>
+          <a href="mailto:chezi.24069495@mvula.univen.ac.za" class="social-link">
+            <i class="fas fa-paper-plane"></i> Send direct email
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>
